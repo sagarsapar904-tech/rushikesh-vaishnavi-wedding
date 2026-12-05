@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b1725">
+<title>शुभविवाह | ऋषिकेश आणि वैष्णवी</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Yatra+One&display=swap');
+:root{--wine:#5b1725;--gold:#d7b36a;--cream:#fff8eb;--ink:#4a2630}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fff7e8,#ead7bd);color:var(--ink);font-family:'Hind Vadodara',sans-serif}
+.wrap{max-width:720px;margin:auto;padding:22px 15px 50px}.card{position:relative;overflow:hidden;background:var(--cream);border:2px solid var(--gold);outline:1px solid #a77b3d;outline-offset:-9px;border-radius:24px;padding:34px 23px;text-align:center;box-shadow:0 18px 55px #54202b22}
+.om{font-size:34px;color:var(--gold)}.eyebrow{letter-spacing:2px;color:#956b34;font-size:14px}.names{font-family:'Yatra One','Hind Vadodara',serif;color:var(--wine);font-size:clamp(34px,8vw,56px);line-height:1.35;margin:16px 0 8px}.heart{color:#b43d4d}.date{font-size:25px;color:var(--wine);font-weight:700;margin:12px 0}.rule{width:120px;height:1px;background:var(--gold);margin:18px auto}
+button,.btn{border:0;border-radius:999px;background:var(--wine);color:white;padding:13px 22px;font:600 16px inherit;text-decoration:none;display:inline-block;cursor:pointer;margin:7px}.secondary{background:#ead9b8;color:var(--wine)}.hidden{display:none}.envelope{margin:25px auto 10px;width:min(280px,80%);height:170px;background:#7b2737;position:relative;border-radius:8px;display:grid;place-items:center;color:#fff4dc;box-shadow:0 12px 24px #4a182733;cursor:pointer}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#9b4650 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#a24d55 50%) right/50% 100% no-repeat}.seal{z-index:1;border:1px solid var(--gold);border-radius:50%;width:55px;height:55px;display:grid;place-items:center;background:var(--wine);font-size:24px}.small{font-size:14px;color:#765b4b}.details{background:#fffdf7;border-radius:16px;padding:18px;margin:18px 0;border:1px solid #ead7b1}.count{font-size:25px;font-weight:700;color:var(--wine);letter-spacing:1px}.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.pill{background:#f1e5ce;border-radius:12px;padding:9px 13px;min-width:75px}.pill b{display:block;font-size:22px;color:var(--wine)}footer{font-size:13px;color:#806b5c;margin-top:20px}
+</style>
+</head>
+<body><main class="wrap"><section class="card">
+<div class="om">ॐ श्री गणेशाय नमः</div><div class="eyebrow">|| श्री गणेश प्रसन्न ||</div>
+<div id="cover"><div class="envelope" role="button" tabindex="0" onclick="openInvite()" onkeydown="if(event.key==='Enter'||event.key===' ')openInvite()"><div class="seal">श्री</div></div><p><b>आपले सस्नेह आमंत्रण</b></p><p class="small">आमंत्रण उघडण्यासाठी पाकिटावर स्पर्श करा</p><button onclick="openInvite()">आमंत्रण उघडा</button></div>
+<div id="invite" class="hidden">
+<div class="eyebrow">मंगल परिणय सोहळा</div>
+<h1 class="names">ऋषिकेश <span class="heart">♥</span> वैष्णवी</h1>
+<p>यांच्या शुभविवाह सोहळ्यास आपण सहकुटुंब उपस्थित राहून वधू-वरांना शुभाशीर्वाद द्यावेत, ही नम्र विनंती.</p>
+<div class="rule"></div><div class="date">बुधवार, १० फेब्रुवारी २०२७</div>
+<div class="details"><p><b>शुभविवाह मुहूर्त</b></p><div class="date">सकाळी ११:४२ वाजता</div><p><b>स्थळ</b></p><p>शिवलिंग सांस्कृतिक भवन<br>MW3X+762, सोलापूर, महाराष्ट्र</p></div>
+<p class="eyebrow">आपली उपस्थिती हीच आमच्यासाठी आनंदाची भेट!</p>
+<div class="rule"></div><p><b>विवाह सोहळ्याची उलटगणती</b></p><div id="count" class="count">लोड होत आहे…</div>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shivaling%20Sanskrutik%20Bhavan%2C%20MW3X%2B762%2C%20Solapur%2C%20Maharashtra">स्थळाचा नकाशा</a><button class="secondary" onclick="shareInvite()">आमंत्रण शेअर करा</button></div>
+</div><footer>सप्रेम निमंत्रक • वधू-वरांचे परिवार</footer>
+</section></main>
+<script>
+function openInvite(){document.getElementById('cover').classList.add('hidden');document.getElementById('invite').classList.remove('hidden');}
+const wedding=new Date('2027-02-10T11:42:00+05:30');
+function tick(){let d=wedding-new Date();if(d<=0){document.getElementById('count').textContent='आजचा मंगल दिवस!';return}
+let days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
+document.getElementById('count').textContent=`${days} दिवस • ${h} तास • ${m} मिनिटे • ${s} सेकंद`;}
+tick();setInterval(tick,1000);
+async function shareInvite(){let data={title:'ऋषिकेश आणि वैष्णवी यांचा शुभविवाह',text:'१० फेब्रुवारी २०२७ रोजीच्या शुभविवाह सोहळ्यास सस्नेह आमंत्रण!'};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{alert('ही लिंक WhatsApp वर शेअर करण्यासाठी ब्राउझरमधील Share पर्याय वापरा.');}}
+</script></body></html>
