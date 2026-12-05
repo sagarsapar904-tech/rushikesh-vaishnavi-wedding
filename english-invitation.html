@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b1725"><title>Wedding Invitation | Rushikesh & Vaishnavi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+:root{--wine:#5b1725;--gold:#d7b36a;--cream:#fff8eb;--ink:#4a2630}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fff7e8,#ead7bd);color:var(--ink);font-family:Montserrat, sans-serif}
+.wrap{max-width:720px;margin:auto;padding:22px 15px 50px}.card{background:var(--cream);border:2px solid var(--gold);outline:1px solid #a77b3d;outline-offset:-9px;border-radius:24px;padding:38px 23px;text-align:center;box-shadow:0 18px 55px #54202b22}
+.om{font-size:32px;color:var(--gold)}.eyebrow{letter-spacing:3px;color:#956b34;font-size:12px;text-transform:uppercase}.names{font-family:'Cormorant Garamond',serif;color:var(--wine);font-size:clamp(43px,9vw,66px);line-height:1.05;margin:22px 0 12px}.heart{color:#b43d4d}.date{font-family:'Cormorant Garamond',serif;font-size:31px;color:var(--wine);font-weight:600;margin:14px 0}.rule{width:120px;height:1px;background:var(--gold);margin:22px auto}
+button,.btn{border:0;border-radius:999px;background:var(--wine);color:white;padding:13px 22px;font:600 14px Montserrat;text-decoration:none;display:inline-block;cursor:pointer;margin:7px}.secondary{background:#ead9b8;color:var(--wine)}.hidden{display:none}.envelope{margin:28px auto 12px;width:min(280px,80%);height:170px;background:#7b2737;position:relative;border-radius:8px;display:grid;place-items:center;color:#fff4dc;box-shadow:0 12px 24px #4a182733;cursor:pointer}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#9b4650 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#a24d55 50%) right/50% 100% no-repeat}.seal{z-index:1;border:1px solid var(--gold);border-radius:50%;width:55px;height:55px;display:grid;place-items:center;background:var(--wine);font-family:serif;font-size:23px}.small{font-size:13px;color:#765b4b}.details{background:#fffdf7;border-radius:16px;padding:20px;margin:20px 0;border:1px solid #ead7b1}.count{font-size:clamp(17px,4vw,24px);font-weight:600;color:var(--wine)}.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}footer{font-size:12px;color:#806b5c;margin-top:22px}
+</style>
+</head>
+<body><main class="wrap"><section class="card">
+<div class="om">ॐ</div><div class="eyebrow">With the blessings of the Almighty</div>
+<div id="cover"><div class="envelope" role="button" tabindex="0" onclick="openInvite()" onkeydown="if(event.key==='Enter'||event.key===' ')openInvite()"><div class="seal">♥</div></div><p><b>You are cordially invited</b></p><p class="small">Tap the envelope to open your invitation</p><button onclick="openInvite()">Open Invitation</button></div>
+<div id="invite" class="hidden">
+<div class="eyebrow">The Wedding Celebration</div><h1 class="names">Rushikesh <span class="heart">♥</span><br>Vaishnavi</h1>
+<p>With the blessings of our families, we request the pleasure of your company as we celebrate our wedding.</p>
+<div class="rule"></div><div class="date">Wednesday, 10 February 2027</div>
+<div class="details"><p class="eyebrow">Wedding Ceremony</p><div class="date">11:42 AM</div><p class="eyebrow">Venue</p><p><b>Shivaling Sanskrutik Bhavan</b><br>MW3X+762, Solapur, Maharashtra, India</p></div>
+<p class="eyebrow">Your presence will make our day more special.</p><div class="rule"></div>
+<p class="eyebrow">Countdown to the wedding</p><div id="count" class="count">Loading…</div>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shivaling%20Sanskrutik%20Bhavan%2C%20MW3X%2B762%2C%20Solapur%2C%20Maharashtra">Open Map</a><button class="secondary" onclick="shareInvite()">Share Invitation</button></div>
+</div><footer>With love, the families of the bride and groom</footer>
+</section></main>
+<script>
+function openInvite(){document.getElementById('cover').classList.add('hidden');document.getElementById('invite').classList.remove('hidden');}
+const wedding=new Date('2027-02-10T11:42:00+05:30');
+function tick(){let d=wedding-new Date();if(d<=0){document.getElementById('count').textContent='Today is the big day!';return}
+let days=Math.floor(d/86400000),h=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60,s=Math.floor(d/1000)%60;
+document.getElementById('count').textContent=`${days} days • ${h} hours • ${m} minutes • ${s} seconds`;}
+tick();setInterval(tick,1000);
+async function shareInvite(){let data={title:'Rushikesh & Vaishnavi Wedding',text:'You are cordially invited to the wedding celebration on 10 February 2027.'};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{alert('Use your browser Share option to share this invitation link.');}}
+</script></body></html>
